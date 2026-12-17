@@ -15,3 +15,7 @@ dotnet build
 ## Runtime requirements
 
 The library has no native dependency or platform-specific code. Its declared target is `net10.0`.
+
+## Continuous integration and security scanning
+
+The [`.NET` workflow](../.github/workflows/dotnet.yml) restores, builds, and tests pushes and pull requests targeting `master` on Linux and Windows. The [Security workflow](../.github/workflows/security.yml) restores dependencies, checks for vulnerable NuGet packages, and runs CodeQL analysis for C# on pushes and pull requests targeting `master` and on a weekly schedule. Published GitHub releases trigger package creation in [github-release.yml](../.github/workflows/github-release.yml) and NuGet publication in [nuget-release.yml](../.github/workflows/nuget-release.yml).
