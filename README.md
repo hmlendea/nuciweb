@@ -10,34 +10,34 @@ NuciWeb is a .NET library for constructing XPath expressions that target HTML el
 
 ## 📑 Table of Contents
 
-- [Capabilities](#-capabilities)
-- [Usage](#-usage)
-- [Known Limitations](#-known-limitations)
-- [Installation](#-installation)
-	- [Package Manager Installation](#package-manager-installation)
-- [Privacy and Data](#-privacy-and-data)
-- [Development](#-development)
-	- [Requirements](#requirements)
-	- [Setup](#setup)
-	- [Build](#build)
-	- [Test](#test)
-	- [Continuous Integration](#continuous-integration)
-	- [Release](#release)
-	- [Dependencies](#dependencies)
-- [GitHub Actions](#-github-actions)
-- [Project Structure](#-project-structure)
-	- [Projects and Packages](#projects-and-packages)
-	- [Directories](#directories)
-- [Architecture](#-architecture)
-- [Documentation](#-documentation)
-- [API Reference](#-api-reference)
-- [Troubleshooting](#-troubleshooting)
-- [FAQ](#-faq)
-- [Contributing](#-contributing)
-- [Code of Conduct](#-code-of-conduct)
-- [Security](#-security)
-- [Project Engagement](#-project-engagement)
-- [License](#-license)
+- [Capabilities](#capabilities)
+- [Usage](#usage)
+- [Known Limitations](#known-limitations)
+- [Installation](#installation)
+  - [Package Manager Installation](#package-manager-installation)
+- [Privacy and Data](#privacy-and-data)
+- [Development](#development)
+  - [Requirements](#requirements)
+  - [Setup](#setup)
+  - [Build](#build)
+  - [Test](#test)
+  - [Continuous Integration](#continuous-integration)
+  - [Release](#release)
+  - [Dependencies](#dependencies)
+- [GitHub Actions](#github-actions)
+- [Project Structure](#project-structure)
+  - [Projects and Packages](#projects-and-packages)
+  - [Directories](#directories)
+- [Architecture](#architecture)
+- [Documentation](#documentation)
+- [API Reference](#api-reference)
+- [Troubleshooting](#troubleshooting)
+- [FAQ](#faq)
+- [Contributing](#contributing)
+- [Code of Conduct](#code-of-conduct)
+- [Security](#security)
+- [Project Engagement](#project-engagement)
+- [License](#license)
 
 ## ✨ Capabilities
 
@@ -123,11 +123,13 @@ Published GitHub releases trigger package creation in `github-release.yml` and N
 
 | Package | Version | Scope | Purpose |
 |---------|---------|-------|---------|
-| `NUnit` | `4.2.2` | Test | Unit-test framework. |
-| `NUnit3TestAdapter` | `4.6.0` | Test | Test discovery adapter. |
-| `Microsoft.NET.Test.Sdk` | `17.12.0` | Test | Test execution infrastructure. |
-| `coverlet.collector` | `6.0.2` | Test | Coverage collection support. |
-| `Moq` | `4.20.72` | Test | Mocking support for tests. |
+| `NUnit` | `5.0.0` | Test | Unit-test framework. |
+| `NUnit3TestAdapter` | `6.4.0` | Test | Test discovery adapter. |
+| `Microsoft.NET.Test.Sdk` | `18.13.0` | Test | Test execution infrastructure. |
+| `coverlet.collector` | `10.1.1` | Test | Coverage collection support. |
+| `Moq` | `4.21.0` | Test | Mocking support for tests. |
+| `Microsoft.CodeAnalysis.CSharp` | `5.13.0` | Test | Roslyn source inspection for architecture tests. |
+| `TngTech.ArchUnitNET.NUnit` | `0.13.5` | Test | Architecture dependency rules. |
 
 ## ⚙️ GitHub Actions
 
@@ -136,6 +138,7 @@ Published GitHub releases trigger package creation in `github-release.yml` and N
 | [.NET](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests pushes and pull requests targeting `master` on Linux and Windows, deriving the .NET version from `NuciWeb/NuciWeb.csproj`. |
 | [GitHub Release](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/github-release.yml) | GitHub Release packaging | Packs the project, uploads the NuGet package to the published release, and records its SHA256 checksum. |
 | [NuGet.org Release](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/nuget-release.yml) | NuGet publication | Packs the project and publishes the package to NuGet.org using OIDC authentication. |
+| [Dependabot](https://github.com/hmlendea/nuciweb/blob/master/.github/dependabot.yml) | Automated dependency updates | Opens pull requests to keep NuGet package references current; consequential checks run through the `.NET` workflow on every PR. |
 
 ## 🗂️ Project Structure
 
@@ -162,7 +165,7 @@ The solution contains one production library project and two NUnit test projects
 
 NuciWeb uses a static utility architecture in which pure selector builders return XPath strings without loading or evaluating HTML.
 
-See the [architecture documentation](./ARCHITECTURE.md) for the system context, principal components, runtime flows, ownership boundaries, dependencies, constraints, and extension points.
+See the [Architecture Documentation](./ARCHITECTURE.md) for the system context, principal components, runtime processes, ownership boundaries, dependencies, constraints, and extension points.
 
 ## 📚 Documentation
 
@@ -174,11 +177,11 @@ See the [API reference](./docs/api-reference/INDEX.md) for the public `Select` a
 
 ## 🩺 Troubleshooting
 
-See the [troubleshooting guide](./docs/troubleshooting.md) for selector-evaluation, test-discovery, and output-change diagnostics.
+See [Troubleshooting Guide](./docs/troubleshooting.md) for diagnostic procedures and resolutions to recurring problems.
 
 ## ❓ FAQ
 
-See the [Frequently Asked Questions](./docs/faq.md) for common questions about evaluation, parsing, escaping, state, and testing.
+See the [FAQ](./docs/faq.md) for responses to frequently raised inquiries.
 
 ## 🤝 Contributing
 
@@ -194,7 +197,7 @@ When doing so, please:
 - Include tests for additional or modified functionality
 - Raise a new [issue](https://github.com/hmlendea/nuciweb/issues) for problems or suggestions
 
-See the [contributing guidelines](./CONTRIBUTING.md) for details on how to report issues, suggest enhancements, and submit changes.
+See the [Contributing Guidelines](./CONTRIBUTING.md) for details on how to report issues, suggest enhancements, and submit changes.
 
 ## 📜 Code of Conduct
 
@@ -204,11 +207,11 @@ See the [Code of Conduct](./CODE_OF_CONDUCT.md) for the standards of conduct exp
 
 NuciWeb follows a coordinated disclosure policy for security vulnerabilities.
 
-For information on reporting security vulnerabilities, see [SECURITY.md](./SECURITY.md).
+For information on reporting security vulnerabilities, see the [Security Policy](./SECURITY.md).
 
 ## 💝 Project Engagement
 
-Discovered a problem or have a suggestion? [Open an issue](https://github.com/hmlendea/nuciweb/issues)!
+Discovered a problem with NuciWeb or have a suggestion for it? [Open an issue](https://github.com/hmlendea/nuciweb/issues)!
 
 If you find this project useful, consider [funding it](https://hmlendea.go.ro/funding) or starring ⭐️ it on GitHub!
 
