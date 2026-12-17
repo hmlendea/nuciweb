@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 
 using Microsoft.CodeAnalysis;
@@ -13,7 +14,8 @@ namespace NuciWeb.ArchitectureTests
     {
         [TestCase("NuciWeb.UnitTests")]
         [TestCase("NuciWeb.ArchitectureTests")]
-        public static void GivenTestSources_WhenInspected_ThenFixturesAndCasesUseNUnitConventions(string project)
+        public static void GivenTestSources_WhenInspected_ThenFixturesAndCasesUseNUnitConventions(
+            string project)
         {
             string[] names = ArchitectureResources.Names($"Sources/{project}/");
             int fixtureCount = 0;
@@ -22,11 +24,14 @@ namespace NuciWeb.ArchitectureTests
 
             foreach (string name in names)
             {
-                SyntaxNode root = CSharpSyntaxTree.ParseText(ArchitectureResources.Read(name)).GetRoot();
+                SyntaxNode root = CSharpSyntaxTree
+                    .ParseText(ArchitectureResources.Read(name))
+                    .GetRoot();
 
-                foreach (ClassDeclarationSyntax type in root.DescendantNodes().OfType<ClassDeclarationSyntax>())
+                foreach (ClassDeclarationSyntax type in root.DescendantNodes()
+                    .OfType<ClassDeclarationSyntax>())
                 {
-                    if (!type.Identifier.ValueText.EndsWith("Tests", System.StringComparison.Ordinal))
+                    if (!type.Identifier.ValueText.EndsWith("Tests", StringComparison.Ordinal))
                     {
                         continue;
                     }
@@ -39,7 +44,8 @@ namespace NuciWeb.ArchitectureTests
                         Does.Contain("TestFixture"),
                         name);
 
-                    MethodDeclarationSyntax[] tests = type.Members.OfType<MethodDeclarationSyntax>()
+                    MethodDeclarationSyntax[] tests = type.Members
+                        .OfType<MethodDeclarationSyntax>()
                         .Where(static method => method.Modifiers.Any(SyntaxKind.PublicKeyword))
                         .ToArray();
 
@@ -47,24 +53,40 @@ namespace NuciWeb.ArchitectureTests
 
                     foreach (MethodDeclarationSyntax test in tests)
                     {
-                        string[] attributes = test.AttributeLists.SelectMany(static list => list.Attributes)
+                        string[] attributes = test.AttributeLists
+                            .SelectMany(static list => list.Attributes)
                             .Select(static attribute => attribute.Name.ToString())
                             .ToArray();
 
-                        Assert.That(test.Identifier.ValueText, Does.Match("^Given.+_When.+_Then.+$"), name);
-                        Assert.That(attributes, Has.Some.EqualTo("Test").Or.EqualTo("TestCase"), name);
-                        Assert.That(test.ParameterList.Parameters.Count, Is.LessThanOrEqualTo(7), name);
+                        Assert.That(
+                            test.Identifier.ValueText,
+                            Does.Match("^Given.+_When.+_Then.+$"),
+                            name);
+                        Assert.That(
+                            attributes,
+                            Has.Some.EqualTo("Test").Or.EqualTo("TestCase"),
+                            name);
+                        Assert.That(
+                            test.ParameterList.Parameters.Count,
+                            Is.LessThanOrEqualTo(7),
+                            name);
 
                         if (attributes.Contains("TestCase"))
                         {
-                            Assert.That(attributes.Count(static attribute => attribute == "TestCase"),
-                                Is.GreaterThanOrEqualTo(2), name);
+                            Assert.That(
+                                attributes.Count(
+                                    static attribute => attribute == "TestCase"),
+                                Is.GreaterThanOrEqualTo(2),
+                                name);
                         }
                     }
                 }
             }
 
-            Assert.That(fixtureCount, Is.GreaterThan(0), $"{project}: no NUnit fixtures were checked.");
+            Assert.That(
+                fixtureCount,
+                Is.GreaterThan(0),
+                $"{project}: no NUnit fixtures were checked.");
         }
     }
 }
