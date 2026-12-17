@@ -139,14 +139,15 @@ Published GitHub releases trigger package creation in `github-release.yml` and N
 
 ## 🗂️ Project Structure
 
-The solution contains one production library project and one NUnit unit-test project.
+The solution contains one production library project and two NUnit test projects.
 
 ### Projects and Packages
 
 | Project | Type | Purpose |
 |---------|------|---------|
-| `NuciWeb/NuciWeb.csproj` | .NET library | Provides XPath selector builders and HTML attribute names. |
-| `NuciWeb.UnitTests/NuciWeb.UnitTests.csproj` | NUnit test project | Verifies selector output and attribute-name values. |
+| [NuciWeb](NuciWeb/NuciWeb.csproj) | .NET library | Provides XPath selector builders and HTML attribute names. |
+| [NuciWeb.ArchitectureTests](NuciWeb.ArchitectureTests/NuciWeb.ArchitectureTests.csproj) | NUnit architecture tests | Enforces dependency boundaries, public API contracts, and source/project conventions. |
+| [NuciWeb.UnitTests](NuciWeb.UnitTests/NuciWeb.UnitTests.csproj) | NUnit unit tests | Verifies selector output and attribute-name values. |
 
 ### Directories
 
