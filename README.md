@@ -113,7 +113,7 @@ dotnet test
 
 ### Continuous Integration
 
-The `.NET` workflow runs on pushes and pull requests targeting `master`. It restores dependencies, builds without restoring again, and runs the test suite on Ubuntu with .NET 10.
+The `.NET` workflow runs on pushes and pull requests targeting `master`. It derives the .NET version from `NuciWeb/NuciWeb.csproj`, then restores dependencies, builds without restoring again, and runs the test suite on Linux and Windows.
 
 ### Release
 
@@ -133,7 +133,7 @@ Published GitHub releases trigger package creation in `github-release.yml` and N
 
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
-| [.NET](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests pushes and pull requests targeting `master`. |
+| [.NET](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests pushes and pull requests targeting `master` on Linux and Windows, deriving the .NET version from `NuciWeb/NuciWeb.csproj`. |
 | [GitHub Release](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/github-release.yml) | GitHub Release packaging | Packs the project, uploads the NuGet package to the published release, and records its SHA256 checksum. |
 | [NuGet.org Release](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/nuget-release.yml) | NuGet publication | Packs the project and publishes the package to NuGet.org using OIDC authentication. |
 
