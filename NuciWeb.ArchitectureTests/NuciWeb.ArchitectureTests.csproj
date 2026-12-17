@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>NuciWeb.ArchitectureTests</RootNamespace>
+    <IsTestProject>true</IsTestProject>
+    <ExcludeFromCodeCoverage>true</ExcludeFromCodeCoverage>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NuciWeb/NuciWeb.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="4.2.2" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="TngTech.ArchUnitNET.NUnit" Version="0.13.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../NuciWeb/**/*.cs" Exclude="../NuciWeb/bin/**;../NuciWeb/obj/**">
+      <LogicalName>Sources/NuciWeb/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../NuciWeb.UnitTests/**/*.cs" Exclude="../NuciWeb.UnitTests/bin/**;../NuciWeb.UnitTests/obj/**">
+      <LogicalName>Sources/NuciWeb.UnitTests/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="**/*.cs" Exclude="bin/**;obj/**">
+      <LogicalName>Sources/NuciWeb.ArchitectureTests/%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="../NuciWeb/NuciWeb.csproj;../NuciWeb.UnitTests/NuciWeb.UnitTests.csproj;NuciWeb.ArchitectureTests.csproj;../NuciWeb.slnx">
+      <LogicalName>Projects/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

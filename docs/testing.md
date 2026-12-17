@@ -2,7 +2,11 @@
 
 ## Strategy
 
-Tests are deterministic NUnit unit tests over pure string-producing methods. They assert complete output strings rather than partial fragments.
+The NUnit unit tests assert complete output strings from pure string-producing methods rather than partial fragments.
+
+The [architecture-test project](../NuciWeb.ArchitectureTests/NuciWeb.ArchitectureTests.csproj) checks dependency direction, framework-only assembly references, stateless public utilities, the versioned public API, XML summaries, source-file/type correspondence, NUnit fixture structure, and project/solution configuration. ArchUnit.NET loads only the production assembly; Roslyn inspects embedded handwritten sources from all three projects. Required inputs are embedded at build time, so test execution does not depend on the current directory or a source checkout.
+
+The suite does not constitute a complete coding-style analyser or establish runtime purity. Controller, persistence, network, and layered-application rules are inapplicable to this static selector library.
 
 ## Commands
 

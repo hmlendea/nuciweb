@@ -133,9 +133,10 @@ No third-party NuGet packages are referenced by the library project. The test pr
 
 ## ✅ Testing and Verification
 
-The solution contains two projects:
-- **NuciWeb** — Library, no tests.
-- **NuciWeb.UnitTests** — NUnit 4 test project covering all public `Select` methods and `HtmlAttributeNames` constants.
+The solution contains three projects:
+- [NuciWeb](NuciWeb/NuciWeb.csproj) is the production library.
+- [NuciWeb.ArchitectureTests](NuciWeb.ArchitectureTests/NuciWeb.ArchitectureTests.csproj) verifies the independent attribute-name component, stateless utilities, framework-only dependencies, versioned public API, and source/project conventions using NUnit, ArchUnit.NET, and Roslyn.
+- [NuciWeb.UnitTests](NuciWeb.UnitTests/NuciWeb.UnitTests.csproj) verifies selector output and attribute-name values; the coverage gaps are listed in this section.
 
 Execute the principal automated verification with:
 

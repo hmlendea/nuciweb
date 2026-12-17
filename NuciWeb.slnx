@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="NuciWeb/NuciWeb.csproj" />
+  <Project Path="NuciWeb.ArchitectureTests/NuciWeb.ArchitectureTests.csproj" />
   <Project Path="NuciWeb.UnitTests/NuciWeb.UnitTests.csproj" />
 </Solution>
