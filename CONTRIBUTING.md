@@ -4,7 +4,7 @@ This document covers the guidelines and processes for contributing to this proje
 
 ## 📑 Table of Contents
 
-- [How to Contribute](#-how-to-contribute)
+- [Contributing](#contributing)
   - [Reporting Issues](#reporting-issues)
   - [Suggesting Enhancements](#suggesting-enhancements)
   - [Code Contributions](#code-contributions)
@@ -15,9 +15,13 @@ This document covers the guidelines and processes for contributing to this proje
   - [Code Style](#code-style)
   - [Testing](#testing)
   - [Documentation](#documentation)
-- [License](#-license)
+- [Code of Conduct](#code-of-conduct)
+- [Security](#security)
+- [Donations](#donations)
+- [License](#license)
+- [Getting Assistance](#getting-assistance)
 
-## 🤝 How to Contribute
+## 🤝 Contributing
 
 ### Reporting Issues
 
@@ -28,9 +32,9 @@ This document covers the guidelines and processes for contributing to this proje
 
 ### Suggesting Enhancements
 
-- Check the roadmap and existing discussions.
-- Explain the use case and expected behaviour.
-- Consider implementation complexity.
+- Check the existing discussions.
+- Explain the use case and expected conduct.
+- Consider the implementation complexity.
 
 ### Code Contributions
 
@@ -61,7 +65,7 @@ dotnet restore
 
 #### Pull Request Guidelines
 
-- Target the `main` branch.
+- Target the `master` branch.
 - Keep PRs focused and atomic.
 - Revise documentation if applicable.
 - Include tests for any new functionality.
@@ -88,17 +92,27 @@ dotnet test NuciWeb.UnitTests/NuciWeb.UnitTests.csproj
 - Revise relevant docs for changes.
 - Follow the documentation style guide.
 - Preview changes locally if possible.
+- When updating dependencies (e.g., NuGet packages) or modifying code that affects project structure, update relevant documentation files (README.md, SECURITY.md, ARCHITECTURE.md, docs/, or any other project-specific documentation files) to reflect the changes.
 
 See the [documentation index](./docs/INDEX.md) for the repository's technical documentation.
 
+## 📜 Code of Conduct
+
+This project follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
+
 ## 🔒 Security
 
-Report security vulnerabilities per the [SECURITY.md](./SECURITY.md).
+Report security vulnerabilities per the [Security Policy](./SECURITY.md).
 
-## 📋 Code of Conduct
+## 💝 Donations
 
-This project follows the [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+This project is developed and maintained during spare time. If you find it useful, consider [donating](https://hmlendea.go.ro/fund.html) and giving it a star ⭐️ on GitHub!
 
 ## 📄 License
 
 By contributing, you agree that your contributions will be licensed under the GNU General Public License v3.0 or later.
+
+## ❓ Getting Assistance
+
+- [GitHub Issues](https://github.com/hmlendea/nuciweb/issues)
+- Check existing discussions and documentation first.

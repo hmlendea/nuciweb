@@ -1,6 +1,7 @@
 [![Donate](https://img.shields.io/badge/-%E2%99%A5%20Donate-%23ff69b4)](https://hmlendea.go.ro/funding)
 [![Latest Release](https://img.shields.io/github/v/release/hmlendea/nuciweb)](https://github.com/hmlendea/nuciweb/releases/latest)
 [![Build Status](https://github.com/hmlendea/nuciweb/actions/workflows/dotnet.yml/badge.svg)](https://github.com/hmlendea/nuciweb/actions/workflows/dotnet.yml)
+[![Security Scan](https://github.com/hmlendea/nuciweb/actions/workflows/security.yml/badge.svg)](https://github.com/hmlendea/nuciweb/actions/workflows/security.yml)
 [![NuGet](https://img.shields.io/nuget/v/NuciWeb)](https://nuget.org/packages/NuciWeb)
 [![License](https://img.shields.io/github/license/hmlendea/nuciweb)](https://github.com/hmlendea/nuciweb/blob/master/LICENSE)
 
@@ -113,7 +114,7 @@ dotnet test
 
 ### Continuous Integration
 
-The `.NET` workflow runs on pushes and pull requests targeting `master`. It derives the .NET version from `NuciWeb/NuciWeb.csproj`, then restores dependencies, builds without restoring again, and runs the test suite on Linux and Windows.
+The `.NET` workflow runs on pushes and pull requests targeting `master`. It derives the .NET version from `NuciWeb/NuciWeb.csproj`, then restores dependencies, builds without restoring again, and runs the test suite on Linux and Windows. The `Security` workflow runs on the same events and on a weekly schedule, checking for vulnerable NuGet packages and running CodeQL analysis for C#.
 
 ### Release
 
@@ -138,6 +139,7 @@ Published GitHub releases trigger package creation in `github-release.yml` and N
 | [.NET](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/dotnet.yml) | Continuous integration | Restores, builds, and tests pushes and pull requests targeting `master` on Linux and Windows, deriving the .NET version from `NuciWeb/NuciWeb.csproj`. |
 | [GitHub Release](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/github-release.yml) | GitHub Release packaging | Packs the project, uploads the NuGet package to the published release, and records its SHA256 checksum. |
 | [NuGet.org Release](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/nuget-release.yml) | NuGet publication | Packs the project and publishes the package to NuGet.org using OIDC authentication. |
+| [Security](https://github.com/hmlendea/nuciweb/blob/master/.github/workflows/security.yml) | Security scanning | Restores dependencies, checks for vulnerable NuGet packages, and runs CodeQL analysis for C# on pushes and pull requests targeting `master` and on a weekly schedule. |
 | [Dependabot](https://github.com/hmlendea/nuciweb/blob/master/.github/dependabot.yml) | Automated dependency updates | Opens pull requests to keep NuGet package references current; consequential checks run through the `.NET` workflow on every PR. |
 
 ## 🗂️ Project Structure
@@ -205,7 +207,7 @@ See the [Code of Conduct](./CODE_OF_CONDUCT.md) for the standards of conduct exp
 
 ## 🔒 Security
 
-NuciWeb follows a coordinated disclosure policy for security vulnerabilities.
+NuciWeb follows a coordinated disclosure policy for security vulnerabilities. Automated dependency checks and CodeQL analysis run through the `Security` workflow.
 
 For information on reporting security vulnerabilities, see the [Security Policy](./SECURITY.md).
 

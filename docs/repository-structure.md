@@ -11,7 +11,6 @@
 | `SECURITY.md` | Root vulnerability-reporting policy. |
 | `CODE_OF_CONDUCT.md` | Community conduct policy. |
 | `CONTRIBUTING.md` | Contributor workflow and development commands. |
-| `.github/dependabot.yml` | Weekly NuGet dependency-update configuration. |
 | `LICENSE` | GNU General Public License v3.0 or later. |
 
 ## Production project
@@ -33,6 +32,17 @@
 | `HtmlAttributeNamesTests.cs` | Verifies every exposed attribute-name value. |
 | `SelectTests.cs` | Verifies selector output for normal and empty-string inputs. |
 | `NuciWeb.UnitTests.csproj` | Configures NUnit, the test SDK, coverlet, and the project reference. |
+
+## GitHub automation
+
+| Path | Responsibility |
+|------|----------------|
+| `.github/workflows/dotnet.yml` | Restores, builds, and tests pushes and pull requests targeting `master` on Linux and Windows. |
+| `.github/workflows/security.yml` | Checks for vulnerable NuGet packages and runs CodeQL analysis for C#. |
+| `.github/workflows/github-release.yml` | Packs the project and uploads the package to the published GitHub release. |
+| `.github/workflows/nuget-release.yml` | Packs the project and publishes the package to NuGet.org. |
+| `.github/dependabot.yml` | Weekly NuGet dependency-update configuration. |
+| `.github/FUNDING.yml` | Funding platform configuration. |
 
 ## Generated directories
 
