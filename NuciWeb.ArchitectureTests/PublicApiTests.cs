@@ -47,24 +47,36 @@ namespace NuciWeb.ArchitectureTests
                 {
                     Assert.That(property.CanRead, Is.True);
                     Assert.That(property.CanWrite, Is.False);
-                    signatures.Add($"{type.FullName}.{property.Name} : {property.PropertyType} {{ get; }}");
+                    signatures.Add(
+                        $"{type.FullName}.{property.Name} : " +
+                        $"{property.PropertyType} {{ get; }}");
                 }
 
                 foreach (MethodInfo method in type.GetMethods(
                     BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
                     .Where(static method => !method.IsSpecialName))
                 {
-                    string parameters = string.Join(", ", method.GetParameters()
-                        .Select(static parameter => $"{parameter.ParameterType} {parameter.Name}"));
+                    string parameters = string.Join(
+                        ", ",
+                        method.GetParameters().Select(
+                            static parameter =>
+                                $"{parameter.ParameterType} {parameter.Name}"));
 
-                    signatures.Add($"{type.FullName}.{method.Name}({parameters}) : {method.ReturnType}");
+                    signatures.Add(
+                        $"{type.FullName}.{method.Name}({parameters}) : " +
+                        $"{method.ReturnType}");
                 }
             }
 
             Assert.That(publicApiBaseline, Is.Not.Empty);
-            Assert.That(signatures.OrderBy(static signature => signature, StringComparer.Ordinal),
-                Is.EqualTo(publicApiBaseline.OrderBy(static signature => signature, StringComparer.Ordinal)),
-                "Public API changes require explicit contract review and a versioned baseline.");
+            Assert.That(
+                signatures.OrderBy(static signature => signature, StringComparer.Ordinal),
+                Is.EqualTo(
+                    publicApiBaseline.OrderBy(
+                        static signature => signature,
+                        StringComparer.Ordinal)),
+                "Public API changes require explicit contract review " +
+                "and a versioned baseline.");
         }
     }
 }

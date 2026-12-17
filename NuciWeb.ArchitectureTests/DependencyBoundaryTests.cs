@@ -19,7 +19,8 @@ namespace NuciWeb.ArchitectureTests
     [TestFixture]
     public sealed class DependencyBoundaryTests
     {
-        private static readonly System.Reflection.Assembly productionAssembly = typeof(Select).Assembly;
+        private static readonly Assembly productionAssembly =
+            typeof(Select).Assembly;
 
         private static readonly Architecture architecture = new ArchLoader()
             .LoadAssemblies(productionAssembly)
@@ -30,15 +31,19 @@ namespace NuciWeb.ArchitectureTests
         {
             Type[] types = productionAssembly.GetExportedTypes();
 
-            Assert.That(types, Is.EquivalentTo(new[] { typeof(Select), typeof(HtmlAttributeNames) }));
+            Assert.That(
+                types,
+                Is.EquivalentTo([typeof(Select), typeof(HtmlAttributeNames)]));
 
             foreach (Type type in types)
             {
                 Assert.That(type.Namespace, Is.EqualTo("NuciWeb"), type.FullName);
                 Assert.That(type.IsAbstract && type.IsSealed, Is.True, type.FullName);
                 Assert.That(
-                    type.GetFields(BindingFlags.Public | BindingFlags.NonPublic |
-                        BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly),
+                    type.GetFields(
+                        BindingFlags.Public | BindingFlags.NonPublic |
+                        BindingFlags.Instance | BindingFlags.Static |
+                        BindingFlags.DeclaredOnly),
                     Is.Empty,
                     $"{type.FullName}: utilities must not retain state.");
                 Assert.That(type.GetEvents(), Is.Empty, type.FullName);
@@ -48,15 +53,19 @@ namespace NuciWeb.ArchitectureTests
         [Test]
         public static void GivenAttributeNames_WhenDependenciesAreChecked_ThenTheyDoNotDependOnSelectors()
         {
-            IObjectProvider<IType> attributes = Types().That().HaveFullName(typeof(HtmlAttributeNames).FullName);
-            IObjectProvider<IType> selectors = Types().That().HaveFullName(typeof(Select).FullName);
+            IObjectProvider<IType> attributes = Types().That()
+                .HaveFullName(typeof(HtmlAttributeNames).FullName);
+            IObjectProvider<IType> selectors = Types().That()
+                .HaveFullName(typeof(Select).FullName);
 
             Assert.That(attributes.GetObjects(architecture).Count(), Is.EqualTo(1));
             Assert.That(selectors.GetObjects(architecture).Count(), Is.EqualTo(1));
 
             Types().That().Are(attributes)
                 .Should().NotDependOnAny(selectors)
-                .Because("attribute names are independent; only Select may depend on HtmlAttributeNames")
+                .Because(
+                    "attribute names are independent; " +
+                    "only Select may depend on HtmlAttributeNames")
                 .Check(architecture);
         }
 
@@ -68,9 +77,14 @@ namespace NuciWeb.ArchitectureTests
             Assert.That(references, Is.Not.Empty);
             Assert.That(
                 references.Select(static reference => reference.Name),
-                Is.All.Matches<string>(static name => name == "System.Runtime" || name == "System.Private.CoreLib"),
-                "The selector library must remain independent of test, browser, and infrastructure assemblies.");
-            Assert.That(productionAssembly.GetCustomAttributes<InternalsVisibleToAttribute>(), Is.Empty);
+                Is.All.Matches<string>(
+                    static name => name == "System.Runtime" ||
+                        name == "System.Private.CoreLib"),
+                "The selector library must remain independent of test, browser, " +
+                "and infrastructure assemblies.");
+            Assert.That(
+                productionAssembly.GetCustomAttributes<InternalsVisibleToAttribute>(),
+                Is.Empty);
         }
     }
 }

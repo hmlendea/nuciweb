@@ -12,7 +12,7 @@ namespace NuciWeb.ArchitectureTests
         internal static string[] Names(string prefix)
             => [.. assembly.GetManifestResourceNames()
                 .Where(name => name.StartsWith(prefix, StringComparison.Ordinal))
-                .OrderBy(name => name, StringComparer.Ordinal)];
+                .OrderBy(static name => name, StringComparer.Ordinal)];
 
         internal static string Read(string name)
         {
@@ -20,7 +20,8 @@ namespace NuciWeb.ArchitectureTests
 
             if (stream is null)
             {
-                throw new InvalidOperationException($"Required architecture input is missing: {name}");
+                throw new InvalidOperationException(
+                    $"Required architecture input is missing: {name}");
             }
 
             using StreamReader reader = new(stream);

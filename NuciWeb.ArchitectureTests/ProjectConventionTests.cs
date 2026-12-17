@@ -12,9 +12,11 @@ namespace NuciWeb.ArchitectureTests
         [TestCase("NuciWeb")]
         [TestCase("NuciWeb.ArchitectureTests")]
         [TestCase("NuciWeb.UnitTests")]
-        public static void GivenProject_WhenInspected_ThenCompilerPolicyIsExplicit(string project)
+        public static void GivenProject_WhenInspected_ThenCompilerPolicyIsExplicit(
+            string project)
         {
-            XElement root = XElement.Parse(ArchitectureResources.Read($"Projects/{project}.csproj"));
+            XElement root = XElement.Parse(
+                ArchitectureResources.Read($"Projects/{project}.csproj"));
 
             Assert.That(root.Name.LocalName, Is.EqualTo("Project"));
             Assert.That(root.Attribute("Sdk")?.Value, Is.EqualTo("Microsoft.NET.Sdk"));
@@ -28,13 +30,17 @@ namespace NuciWeb.ArchitectureTests
                 .Select(static reference => reference.Attribute("Include")?.Value)
                 .OfType<string>()];
 
-            Assert.That(packages, Is.Ordered.Using<string>(StringComparer.OrdinalIgnoreCase), project);
+            Assert.That(
+                packages,
+                Is.Ordered.Using<string>(StringComparer.OrdinalIgnoreCase),
+                project);
         }
 
         [Test]
         public static void GivenProductionProject_WhenInspected_ThenItHasNoExternalReferencesOrFriends()
         {
-            XElement root = XElement.Parse(ArchitectureResources.Read("Projects/NuciWeb.csproj"));
+            XElement root = XElement.Parse(
+                ArchitectureResources.Read("Projects/NuciWeb.csproj"));
 
             Assert.That(root.Descendants("PackageReference"), Is.Empty);
             Assert.That(root.Descendants("ProjectReference"), Is.Empty);
@@ -45,11 +51,15 @@ namespace NuciWeb.ArchitectureTests
 
         [TestCase("NuciWeb.ArchitectureTests")]
         [TestCase("NuciWeb.UnitTests")]
-        public static void GivenTestProject_WhenInspected_ThenItIsNotPackagedAndReferencesOnlyProduction(string project)
+        public static void GivenTestProject_WhenInspected_ThenItIsNotPackagedAndReferencesOnlyProduction(
+            string project)
         {
-            XElement root = XElement.Parse(ArchitectureResources.Read($"Projects/{project}.csproj"));
+            XElement root = XElement.Parse(
+                ArchitectureResources.Read($"Projects/{project}.csproj"));
             string[] references = [.. root.Descendants("ProjectReference")
-                .Select(static reference => reference.Attribute("Include")?.Value.Replace('\\', '/'))
+                .Select(
+                    static reference => reference.Attribute("Include")?.Value
+                        .Replace('\\', '/'))
                 .OfType<string>()];
 
             AssertProperty(root, "IsTestProject", "true");
