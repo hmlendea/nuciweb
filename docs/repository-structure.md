@@ -11,6 +11,7 @@
 | `SECURITY.md` | Root vulnerability-reporting policy. |
 | `CODE_OF_CONDUCT.md` | Community conduct policy. |
 | `CONTRIBUTING.md` | Contributor workflow and development commands. |
+| `.github/dependabot.yml` | Weekly NuGet dependency-update configuration. |
 | `LICENSE` | GNU General Public License v3.0 or later. |
 
 ## Production project
